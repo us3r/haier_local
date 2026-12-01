@@ -5,6 +5,7 @@ from datetime import timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import DOMAIN, SCAN_INTERVAL_SECONDS
@@ -34,5 +35,9 @@ class HaierLocalCoordinator(DataUpdateCoordinator[HaierState]):
         try:
             state = await self.client.set_state(**change)
         except HaierError as err:
-            raise UpdateFailed(str(err)) from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="command_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
         self.async_set_updated_data(state)

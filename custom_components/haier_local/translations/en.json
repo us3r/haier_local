@@ -20,5 +20,10 @@
     "abort": {
       "already_configured": "This air conditioner is already configured."
     }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The air conditioner did not accept the command: {error}"
+    }
   }
 }

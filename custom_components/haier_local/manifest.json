@@ -1,12 +1,18 @@
 {
   "domain": "haier_local",
   "name": "Haier AC Local (uSDK)",
-  "codeowners": ["@lex-1986"],
+  "codeowners": [
+    "@lex-1986"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/lex-1986/haier_local",
+  "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/lex-1986/haier_local/issues",
+  "loggers": [
+    "custom_components.haier_local"
+  ],
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.2"
 }

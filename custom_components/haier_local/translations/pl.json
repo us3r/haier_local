@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Klimatyzator Haier (lokalnie)",
+        "data": {
+          "name": "Nazwa",
+          "host": "Adres IP",
+          "mac": "Adres MAC"
+        },
+        "data_description": {
+          "mac": "Z naklejki modułu albo z routera, np. 18:a7:f1:78:65:ce"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Brak połączenia z klimatyzatorem na TCP 56800. Zamknij aplikację Haier i spróbuj ponownie.",
+      "invalid_mac": "Adres MAC musi mieć 12 cyfr szesnastkowych."
+    },
+    "abort": {
+      "already_configured": "Ten klimatyzator jest już skonfigurowany."
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Klimatyzator nie przyjął polecenia: {error}"
+    }
+  }
+}
