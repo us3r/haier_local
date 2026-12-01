@@ -55,7 +55,7 @@ async def async_setup_entry(
 class HaierLocalClimate(CoordinatorEntity[HaierLocalCoordinator], ClimateEntity):
     _attr_has_entity_name = True
     _attr_name = None
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_min_temp = 16
     _attr_max_temp = 30
     _attr_target_temperature_step = 1
@@ -87,11 +87,11 @@ class HaierLocalClimate(CoordinatorEntity[HaierLocalCoordinator], ClimateEntity)
         return HVACMode.OFF if not s.power else HVAC_FROM_MODE.get(s.mode, HVACMode.AUTO)
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return float(self.coordinator.data.current_temp) or None
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float:
         return float(self.coordinator.data.target_temp)
 
     @property
