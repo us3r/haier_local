@@ -1,1 +1,4 @@
-﻿{ "name": "Haier AC Local (uSDK)", "render_readme": true }
+{
+  "name": "Haier AC Local (uSDK)",
+  "render_readme": true
+}
