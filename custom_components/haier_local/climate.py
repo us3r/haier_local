@@ -125,7 +125,9 @@ class HaierLocalClimate(CoordinatorEntity[HaierLocalCoordinator], ClimateEntity)
 
     async def async_set_fan_mode(self, fan_mode: str) -> None:
         if fan_mode == FAN_QUIET:
-            await self.coordinator.async_set(quiet=True, turbo=False)
+            # On firmware e_2.3.12 the remote's quiet mode is just the lowest fan speed (status word 6 = 2,
+            # same as "low"); the quiet bit in word 9 is ignored by the unit. Send the lowest speed instead.
+            await self.coordinator.async_set(fan=RAW_FROM_FAN["low"], quiet=False, turbo=False)
         elif fan_mode == FAN_TURBO:
             await self.coordinator.async_set(turbo=True, quiet=False)
         else:

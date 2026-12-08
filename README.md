@@ -4,7 +4,8 @@ Local control (no cloud, no account) of Haier air conditioners whose Wi-Fi modul
 speaks the plaintext uSDK protocol on TCP port **56800** (e.g. `uplus-haier-ac-*`).
 
 - `climate` entity: on/off, mode (auto/cool/heat/fan/dry), target temperature,
-  fan (auto/low/medium/high/quiet/turbo), vertical swing
+  fan (auto/low/medium/high/quiet/turbo), vertical swing. On e_2.3.12 *quiet* is the lowest fan speed
+  (identical to *low*, as set by the remote); *turbo* is untested
 - Local polling every 30 s; one short TCP connection per operation
 
 ## Install
